@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Planet × Khan Bar B.Q — Sargodha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #ff4500;
+    --ember: #ff6a00;
+    --gold: #ffb700;
+    --smoke: #1a1008;
+    --char: #0f0a04;
+    --ash: #2d1f0f;
+    --cream: #fef6ea;
+    --muted: #9a7a5a;
+    --text: #f5e8d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--char);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--fire);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,69,0,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 5rem;
+    background: rgba(15,10,4,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,69,0,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--fire);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(255,69,0,0.6);
+    animation: pulse-glow 2.5s infinite;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .logo-text span { color: var(--fire); }
+  .logo-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(245,232,208,0.55);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--fire); }
+  .nav-order {
+    background: var(--fire);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-order::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .nav-order:hover::after { transform: translateX(0); }
+  .nav-order:hover { box-shadow: 0 0 25px rgba(255,69,0,0.5); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 80% at 70% 50%, rgba(255,69,0,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 20% 80%, rgba(255,107,0,0.06) 0%, transparent 60%),
+      linear-gradient(170deg, #0f0a04 0%, #1a0e06 50%, #0f0a04 100%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,69,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,69,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-particles {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--fire);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-up linear infinite;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1300px; margin: 0 auto;
+    padding: 0 5rem;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-left {}
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(255,69,0,0.35);
+    padding: 0.4rem 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideIn 0.8s 0.2s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--fire);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 9vw, 8.5rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    opacity: 0;
+    animation: slideIn 0.9s 0.35s ease both;
+  }
+  .hero-title .fire-word {
+    color: var(--fire);
+    display: block;
+    text-shadow: 0 0 60px rgba(255,69,0,0.4);
+  }
+  .hero-title .sub-word {
+    font-size: 0.55em;
+    color: rgba(245,232,208,0.35);
+    letter-spacing: 0.15em;
+  }
+  .hero-desc {
+    margin-top: 1.8rem;
+    font-size: 1rem;
+    color: rgba(245,232,208,0.55);
+    line-height: 1.8;
+    max-width: 460px;
+    opacity: 0;
+    animation: slideIn 0.9s 0.5s ease both;
+  }
+  .hero-desc strong { color: var(--gold); font-weight: 500; }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: slideIn 0.9s 0.65s ease both;
+  }
+  .btn-fire {
+    background: var(--fire);
+    color: white;
+    border: none;
+    padding: 1rem 2.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+  }
+  .btn-fire:hover { background: var(--ember); box-shadow: 0 8px 30px rgba(255,69,0,0.4); }
+  .btn-ghost {
+    color: rgba(245,232,208,0.6);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--fire); }
+  .btn-ghost::after { content: '→'; transition: transform 0.3s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  /* Hero right — big decorative element */
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.8s ease both;
+  }
+  .hero-dish {
+    position: relative;
+    width: 420px; height: 420px;
+  }
+  .dish-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,69,0,0.15);
+    animation: spin-slow linear infinite;
+  }
+  .dish-ring-1 { inset: 0; animation-duration: 30s; }
+  .dish-ring-2 { inset: 25px; animation-duration: 20s; animation-direction: reverse; border-color: rgba(255,183,0,0.1); }
+  .dish-ring-3 { inset: 50px; animation-duration: 15s; border-color: rgba(255,69,0,0.08); }
+  .dish-center {
+    position: absolute;
+    inset: 80px;
+    background: radial-gradient(circle, rgba(255,69,0,0.15) 0%, rgba(15,10,4,0.8) 70%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,69,0,0.25);
+    box-shadow: 0 0 60px rgba(255,69,0,0.1), inset 0 0 40px rgba(255,69,0,0.05);
+  }
+  .dish-emoji { font-size: 5rem; filter: drop-shadow(0 0 20px rgba(255,69,0,0.5)); }
+  .dish-tags {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+  }
+  .dish-tag {
+    position: absolute;
+    background: rgba(15,10,4,0.9);
+    border: 1px solid rgba(255,69,0,0.3);
+    padding: 0.5rem 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ember);
+    white-space: nowrap;
+  }
+  .dish-tag:nth-child(1) { top: 5%; left: 50%; transform: translateX(-50%); }
+  .dish-tag:nth-child(2) { top: 40%; right: -10px; }
+  .dish-tag:nth-child(3) { bottom: 5%; left: 50%; transform: translateX(-50%); }
+  .dish-tag:nth-child(4) { top: 40%; left: -15px; }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--fire);
+    overflow: hidden;
+    padding: 0.7rem 0;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: white;
+  }
+  .ticker-sep { margin: 0 2rem; opacity: 0.5; }
+
+  /* ── SPECIALTIES ── */
+  .specialties { padding: 7rem 0; }
+  .section-inner { max-width: 1300px; margin: 0 auto; padding: 0 5rem; }
+
+  .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 0.8rem;
+  }
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    line-height: 0.9;
+  }
+  .section-heading em {
+    font-style: normal;
+    color: var(--fire);
+  }
+
+  .spec-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+  }
+  .spec-card {
+    background: var(--ash);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, background 0.4s;
+    cursor: none;
+  }
+  .spec-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--fire);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .spec-card:hover { background: #231508; transform: translateY(-4px); }
+  .spec-card:hover::before { transform: scaleX(1); }
+  .spec-card-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 100% 0%, rgba(255,69,0,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .spec-card:hover .spec-card-bg { opacity: 1; }
+  .spec-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+  .spec-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .spec-desc {
+    font-size: 0.85rem;
+    color: rgba(245,232,208,0.45);
+    line-height: 1.7;
+  }
+  .spec-badge {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: rgba(255,69,0,0.12);
+    color: var(--fire);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(255,69,0,0.2);
+  }
+  .spec-badge.gold { background: rgba(255,183,0,0.1); color: var(--gold); border-color: rgba(255,183,0,0.2); }
+
+  /* ── STATS ── */
+  .stats-section {
+    background: var(--ash);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,69,0,0.04) 0%, transparent 70%);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative; z-index: 1;
+  }
+  .stat-block {
+    padding: 3rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,69,0,0.1);
+    position: relative;
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--fire);
+    line-height: 1;
+    display: block;
+    text-shadow: 0 0 30px rgba(255,69,0,0.3);
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,232,208,0.35);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── MENU HIGHLIGHTS ── */
+  .menu-section { padding: 7rem 0; background: var(--smoke); }
+  .menu-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-bottom: 5rem;
+  }
+  .menu-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+  .menu-item {
+    background: var(--ash);
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: none;
+  }
+  .menu-item:hover { transform: scale(1.02); z-index: 1; }
+  .menu-item-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-item-img.bbq { background: radial-gradient(circle, #3d1500, #1a0800); }
+  .menu-item-img.tikki { background: radial-gradient(circle, #2a1500, #150a00); }
+  .menu-item-img.pizza { background: radial-gradient(circle, #2d1200, #160900); }
+  .menu-item-img.samosa { background: radial-gradient(circle, #231800, #100d00); }
+  .menu-item-img.pakora { background: radial-gradient(circle, #1f1600, #0e0c00); }
+  .menu-item-img.burger { background: radial-gradient(circle, #2a1000, #140800); }
+  .menu-item-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,10,4,0.8) 0%, transparent 50%);
+  }
+  .menu-item-body { padding: 1.5rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .menu-item-desc { font-size: 0.8rem; color: rgba(245,232,208,0.4); line-height: 1.6; }
+  .menu-item-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fire);
+  }
+  .section-body {
+    font-size: 1rem;
+    color: rgba(245,232,208,0.5);
+    line-height: 1.85;
+    max-width: 480px;
+    margin-top: 1.5rem;
+  }
+  .fire-line {
+    width: 50px; height: 2px;
+    background: linear-gradient(90deg, var(--fire), transparent);
+    margin: 1.2rem 0;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { padding: 7rem 0; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+  }
+  .review-card {
+    background: var(--ash);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-left-color: var(--fire); }
+  .review-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(255,69,0,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 0.5rem; left: 1.5rem;
+  }
+  .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    color: rgba(245,232,208,0.7);
+    line-height: 1.75;
+    position: relative; z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .rating-hero {
+    display: flex; align-items: flex-end; gap: 1rem;
+    margin-top: 1rem;
+  }
+  .rating-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: var(--fire);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(255,69,0,0.3);
+  }
+  .rating-details { padding-bottom: 0.8rem; }
+  .rating-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 0.1em; }
+  .rating-count { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ── CONTACT / VISIT ── */
+  .visit-section {
+    background: var(--ash);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .visit-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 100% 50%, rgba(255,69,0,0.06) 0%, transparent 60%);
+  }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+  .visit-info {}
+  .info-card {
+    background: rgba(15,10,4,0.6);
+    border: 1px solid rgba(255,69,0,0.15);
+    padding: 2rem;
+    margin-bottom: 1px;
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    transition: border-color 0.3s;
+  }
+  .info-card:hover { border-color: rgba(255,69,0,0.4); }
+  .info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .info-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .info-value { font-size: 0.95rem; color: rgba(245,232,208,0.7); line-height: 1.6; }
+  .info-value a { color: inherit; text-decoration: none; }
+
+  .map-box {
+    background: linear-gradient(135deg, #1a1008, #2d1f0f);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,69,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,69,0,0.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,69,0,0.04) 40px);
+  }
+  .map-center {
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .map-pin-icon {
+    font-size: 3rem;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(255,69,0,0.6));
+    animation: bounce 2s infinite;
+  }
+  .map-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    margin-top: 1rem;
+  }
+  .map-addr { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.08em; }
+  .map-link {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: var(--fire);
+    color: white;
+    padding: 0.7rem 1.8rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+  }
+  .map-link:hover { background: var(--ember); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--char);
+    border-top: 1px solid rgba(255,69,0,0.15);
+    padding: 5rem 0 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 5rem;
+    margin-bottom: 4rem;
+  }
+  .footer-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .footer-logo-text span { color: var(--fire); }
+  .footer-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .footer-desc { font-size: 0.88rem; color: rgba(245,232,208,0.35); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    font-size: 0.85rem;
+    color: rgba(245,232,208,0.35);
+    padding: 0.35rem 0;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-col ul li:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,69,0,0.08);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(245,232,208,0.25); letter-spacing: 0.06em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,69,0,0.5); }
+    50% { box-shadow: 0 0 40px rgba(255,69,0,0.9); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .section-inner { padding: 0 1.5rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; }
+    .hero-right { display: none; }
+    .spec-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .menu-intro, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-items { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particles -->
+<div class="hero-particles" id="particles"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      Pizza Planet <span>×</span> Khan BBQ
+      <span class="logo-sub">Sargodha, Pakistan</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#specialties">Menu</a></li>
+    <li><a href="#menu">Dishes</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <button class="nav-order" onclick="document.getElementById('visit').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="badge-dot"></span> Now Open in Sargodha</div>
+      <h1 class="hero-title">
+        <span class="sub-word">Khan's</span>
+        <span class="fire-word">BBQ &</span>
+        TIKKA
+        <span class="fire-word">HOUSE</span>
+      </h1>
+      <p class="hero-desc">
+        Sargodha ka <strong>number one BBQ destination</strong> — mouth-watering tikka, legendary samosas, crispy pakoras, and now pizza & burgers too. <strong>Water Supply Road</strong> par milta hai.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-fire">Explore Menu</a>
+        <a href="#visit" class="btn-ghost">Get Directions</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-dish">
+        <div class="dish-ring dish-ring-1"></div>
+        <div class="dish-ring dish-ring-2"></div>
+        <div class="dish-ring dish-ring-3"></div>
+        <div class="dish-center">
+          <span class="dish-emoji">🍢</span>
+        </div>
+        <div class="dish-tags">
+          <div class="dish-tag">🔥 BBQ</div>
+          <div class="dish-tag">🍕 Pizza</div>
+          <div class="dish-tag">🥟 Samosa</div>
+          <div class="dish-tag">🍔 Burger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    🔥 Khan BBQ &amp; Tikka &nbsp;<span class="ticker-sep">◆</span>&nbsp; Best BBQ in Sargodha &nbsp;<span class="ticker-sep">◆</span>&nbsp; Fresh Samosa &amp; Tikki &nbsp;<span class="ticker-sep">◆</span>&nbsp; Crispy Pakora &nbsp;<span class="ticker-sep">◆</span>&nbsp; Mouth-Watering Tikka &nbsp;<span class="ticker-sep">◆</span>&nbsp; Pizza Planet &nbsp;<span class="ticker-sep">◆</span>&nbsp; +92 313 700 9601 &nbsp;<span class="ticker-sep">◆</span>&nbsp; Water Supply Road, Sargodha &nbsp;<span class="ticker-sep">◆</span>&nbsp; 🔥 Khan BBQ &amp; Tikka &nbsp;<span class="ticker-sep">◆</span>&nbsp; Best BBQ in Sargodha &nbsp;<span class="ticker-sep">◆</span>&nbsp; Fresh Samosa &amp; Tikki &nbsp;<span class="ticker-sep">◆</span>&nbsp; Crispy Pakora &nbsp;<span class="ticker-sep">◆</span>&nbsp; Mouth-Watering Tikka &nbsp;<span class="ticker-sep">◆</span>&nbsp; Pizza Planet &nbsp;<span class="ticker-sep">◆</span>&nbsp; +92 313 700 9601 &nbsp;<span class="ticker-sep">◆</span>&nbsp; Water Supply Road, Sargodha &nbsp;<span class="ticker-sep">◆</span>
+  </div>
+</div>
+
+<!-- SPECIALTIES -->
+<section id="specialties" class="specialties">
+  <div class="section-inner">
+    <div class="spec-header">
+      <div class="reveal">
+        <p class="section-tag">Our Specialties</p>
+        <h2 class="section-heading">What We Do <em>Best</em></h2>
+      </div>
+      <p class="reveal" style="font-size:0.85rem;color:var(--muted);max-width:300px;line-height:1.7;">Every dish is prepared with fresh ingredients and the secret recipes passed down through generations.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card reveal">
+        <div class="spec-card-bg"></div>
+        <span class="spec-icon">🍢</span>
+        <h3 class="spec-name">Tikka & Kebab</h3>
+        <p class="spec-desc">Sargodha mein koi competitor nahi. Perfectly marinated tikka, charcoal-grilled to smoky perfection.</p>
+        <span class="spec-badge">🏆 Best in Sargodha</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-card-bg"></div>
+        <span class="spec-icon">🥟</span>
+        <h3 class="spec-name">Samosa & Tikki</h3>
+        <p class="spec-desc">Crispy from the outside, bursting with flavour inside. Our samosas are a Sargodha institution.</p>
+        <span class="spec-badge gold">⭐ Fan Favourite</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-card-bg"></div>
+        <span class="spec-icon">🧅</span>
+        <h3 class="spec-name">Pakora & Bhajia</h3>
+        <p class="spec-desc">Golden, crunchy pakoras fried fresh to order. The perfect chai-time companion.</p>
+        <span class="spec-badge">🌶️ Spiced Right</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-card-bg"></div>
+        <span class="spec-icon">🍕</span>
+        <h3 class="spec-name">Pizza & Burgers</h3>
+        <p class="spec-desc">Now offering fast food — pizza, burgers and more. The menu keeps growing!</p>
+        <span class="spec-badge gold">🆕 New Addition</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-block reveal">
+        <span class="stat-number">4.2</span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+      <div class="stat-block reveal">
+        <span class="stat-number">168</span>
+        <span class="stat-label">Reviews</span>
+      </div>
+      <div class="stat-block reveal">
+        <span class="stat-number">#1</span>
+        <span class="stat-label">BBQ in Sargodha</span>
+      </div>
+      <div class="stat-block reveal">
+        <span class="stat-number">40100</span>
+        <span class="stat-label">Sargodha, Pakistan</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-inner">
+    <div class="menu-intro">
+      <div class="reveal">
+        <p class="section-tag">Our Menu</p>
+        <h2 class="section-heading">Every Bite <em>On Fire</em></h2>
+        <div class="fire-line"></div>
+        <p class="section-body">Daytime mein samosa, tikki aur pakora — aur raat ko tikka, kebab aur BBQ ki mast mahfil. Subah se raat tak, sab kuch taaza aur zabardast.</p>
+        <a href="#visit" class="btn-fire" style="margin-top:2rem;display:inline-block;">Visit Us Today</a>
+      </div>
+      <div class="reveal" style="background:var(--ash);padding:2.5rem;border-left:3px solid var(--fire);">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.08em;color:var(--cream);margin-bottom:1.5rem;">Daily Menu</h3>
+        <div style="border-bottom:1px solid rgba(255,69,0,0.1);padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🥟 Samosa (2 pcs)</span>
+          <span style="color:var(--gold);font-size:0.85rem;letter-spacing:0.1em;">Special</span>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,69,0,0.1);padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🟡 Tikki Platter</span>
+          <span style="color:var(--gold);font-size:0.85rem;">Hot Fresh</span>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,69,0,0.1);padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🧅 Pakora Basket</span>
+          <span style="color:var(--gold);font-size:0.85rem;">Crispy</span>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,69,0,0.1);padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🍢 Tikka Skewers</span>
+          <span style="color:var(--fire);font-size:0.85rem;">🔥 Best Seller</span>
+        </div>
+        <div style="border-bottom:1px solid rgba(255,69,0,0.1);padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🍗 BBQ Chicken</span>
+          <span style="color:var(--fire);font-size:0.85rem;">🔥 Must Try</span>
+        </div>
+        <div style="padding:1rem 0;display:flex;justify-content:space-between;">
+          <span style="font-size:0.9rem;color:rgba(245,232,208,0.7);">🍕 Pizza & 🍔 Burger</span>
+          <span style="color:var(--gold);font-size:0.85rem;">New!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-items">
+      <div class="menu-item reveal">
+        <div class="menu-item-img bbq"><span style="position:relative;z-index:1;">🍢</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">BBQ Platter</h4>
+          <p class="menu-item-desc">Charcoal-smoked, marinated to perfection. The heart of Khan BBQ.</p>
+          <span class="menu-item-tag">🔥 Signature Dish</span>
+        </div>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-img tikki"><span style="position:relative;z-index:1;">🟡</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">Tikki & Samosa</h4>
+          <p class="menu-item-desc">Golden, crispy, fresh. Available all day — the daytime favourite.</p>
+          <span class="menu-item-tag">⭐ Fan Favourite</span>
+        </div>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-img pizza"><span style="position:relative;z-index:1;">🍕</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">Pizza Planet</h4>
+          <p class="menu-item-desc">Freshly baked pizza with local toppings. A bold new chapter for Khan's.</p>
+          <span class="menu-item-tag">🆕 New</span>
+        </div>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-img samosa"><span style="position:relative;z-index:1;">🥟</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">Crispy Pakora</h4>
+          <p class="menu-item-desc">Spiced onion & vegetable pakoras, fried golden and served hot.</p>
+          <span class="menu-item-tag">🌶️ Spicy Good</span>
+        </div>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-img pakora"><span style="position:relative;z-index:1;">🍗</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">Fry Chicken</h4>
+          <p class="menu-item-desc">Marinated fried chicken with the Khan touch. Evening special.</p>
+          <span class="menu-item-tag">🌙 Night Special</span>
+        </div>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-img burger"><span style="position:relative;z-index:1;">🍔</span></div>
+        <div class="menu-item-body">
+          <h4 class="menu-item-name">Desi Burger</h4>
+          <p class="menu-item-desc">Burgers with a Pakistani twist — juicy, saucy, and satisfying.</p>
+          <span class="menu-item-tag">🆕 Try It</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:1rem;">
+      <div class="reveal">
+        <p class="section-tag">Customer Reviews</p>
+        <h2 class="section-heading">What People <em>Say</em></h2>
+      </div>
+      <div class="reveal">
+        <div class="rating-hero">
+          <div class="rating-big">4.2</div>
+          <div class="rating-details">
+            <div class="rating-stars">★★★★☆</div>
+            <div class="rating-count">168 Google Reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Zabardast! Everything is tasty and delicious as well as fresh. You must visit Khan BBQ at least once!</p>
+        <span class="review-author">— Verified Google Review</span>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Their BBQ is best in Sargodha. They have improved a lot — the burger taste is now amazing. Highly recommend!</p>
+        <span class="review-author">— Regular Customer</span>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">No competitor in Sargodha when it comes to Samosas, Tikkis, Pakoras and bar-b-que. Absolutely phenomenal desi food!</p>
+        <span class="review-author">— Food Enthusiast, Sargodha</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="visit-section">
+  <div class="section-inner">
+    <div class="visit-grid">
+      <div>
+        <div class="reveal">
+          <p class="section-tag">Find Us</p>
+          <h2 class="section-heading">Come Visit <em>Us</em></h2>
+          <div class="fire-line"></div>
+        </div>
+        <div class="reveal" style="margin-top:2rem;">
+          <div class="info-card">
+            <span class="info-icon">📍</span>
+            <div>
+              <span class="info-label">Address</span>
+              <span class="info-value">Water Supply Rd, Block 29<br>Urban Area, Sargodha, 40100<br>Pakistan</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">📞</span>
+            <div>
+              <span class="info-label">Phone</span>
+              <span class="info-value"><a href="tel:+923137009601">+92 313 700 9601</a></span>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🕐</span>
+            <div>
+              <span class="info-label">Timings</span>
+              <span class="info-value">
+                Daytime: Samosa, Tikki, Pakora<br>
+                Evenings: Tikka, BBQ, Kebab Fry<br>
+                Open Daily
+              </span>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">⭐</span>
+            <div>
+              <span class="info-label">Rating</span>
+              <span class="info-value">4.2 / 5 — 168 Reviews on Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map-box">
+          <div class="map-center">
+            <span class="map-pin-icon">📍</span>
+            <div class="map-name">Khan BBQ & Pizza Planet</div>
+            <div class="map-addr">Water Supply Road, Sargodha</div>
+            <a href="https://maps.google.com/?q=Pizza+Planet+Khan+BBQ+Tikka+Sargodha+Pakistan" target="_blank" class="map-link">Open in Maps</a>
+          </div>
+        </div>
+        <a href="tel:+923137009601" style="display:block;text-align:center;margin-top:1.5rem;background:var(--ash);border:1px solid rgba(255,69,0,0.25);padding:1.2rem;color:var(--cream);text-decoration:none;font-size:0.85rem;letter-spacing:0.1em;transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(255,69,0,0.6)'" onmouseout="this.style.borderColor='rgba(255,69,0,0.25)'">
+          📞 &nbsp; Call Now: +92 313 700 9601
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">Pizza Planet <span>×</span> Khan BBQ</div>
+        <div class="footer-tagline">Sargodha's Finest BBQ & Tikka</div>
+        <p class="footer-desc">From legendary tikka and crispy samosas to fresh pizza — Khan Bar B.Q is Sargodha's most beloved food destination on Water Supply Road.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li>Tikka & Kebab</li>
+          <li>Samosa & Tikki</li>
+          <li>Pakora & Bhajia</li>
+          <li>BBQ Platter</li>
+          <li>Pizza & Burger</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>+92 313 700 9601</li>
+          <li>Water Supply Road</li>
+          <li>Block 29, Sargodha</li>
+          <li>Punjab, Pakistan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Pizza Planet × Khan Bar B.Q & Tikka Shop. All rights reserved.</p>
+      <p>Sargodha, Punjab, Pakistan — 40100</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top = (my - 6) + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 0);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(r => obs.observe(r));
+
+  // Stagger grid children
+  document.querySelectorAll('.spec-grid .spec-card, .menu-items .menu-item, .reviews-grid .review-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '1rem 5rem';
+    } else {
+      nav.style.padding = '1.4rem 5rem';
+    }
+  });
+</script>
+</body>
+</html>
